@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="fi">
-    
 
 <head>
     <meta charset="UTF-8">
     <title>Tuotteet - Mäkelän Tilapuoti</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
@@ -39,36 +38,24 @@
             <button type="button" id="filter-all" aria-pressed="true">Kaikki tuotteet</button>
             <button type="button" id="filter-season" aria-pressed="false">Sesongissa nyt</button>
         </div>
-        <p id="status" role="status"></p>
+        <p id="status" role="status">Ladataan tuotteita…</p>
 
-        <ul id="product-list">
-            <li data-in-season="true">
-                <h3>Kotimaiset perunat</h3>
-                <p>Omat tuoreet perunat</p>
+        <ul id="product-list" aria-busy="true"></ul>
+
+        <button type="button" id="more" hidden>Näytä lisää</button>
+
+        <template id="product-template">
+            <li class="card">
+                <img class="card__image" alt="" width="96" height="96">
+                <div class="card__body">
+                    <h3 class="card__name"></h3>
+                    <p class="card__price"></p>
+                    <p class="card__details"></p>
+                </div>
             </li>
-
-            <li data-in-season="true">
-                <h3>Porkkanat</h3>
-                <p>Tuoreita porkkanoita omalta tilalta</p>
-            </li>
-
-            <li data-in-season="true">
-                <h3>Nauris</h3>
-                <p>Oman tilan nauris</p>
-            </li>
-
-            <li data-in-season="true">
-                <h3>Kananmunat</h3>
-                <p>Munia omasta kanalasta</p>
-            </li>
-
-            <li data-in-season="false">
-                <h3>Mansikat</h3>
-                <p>Mansikat omalta tilalta</p>
-            </li>
-        </ul>
-
+        </template>
     </main>
+
     <footer>
         <h2>Yhteystiedot</h2>
     </footer>
