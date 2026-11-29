@@ -1,19 +1,113 @@
-// ---------- Tuotteet-sivu: sesonkisuodatin ----------
-function initFilter() {
+const API = 'https://vectorsigma.org/briefer/api/v1';
+const CUSTOMER = 1;
+const PAGE_SIZE = 8;
+
+const TEST = '';
+
+function apiUrl(path, params = {}) {
+    const url = new URL(API + path);
+    url.searchParams.set('customer', CUSTOMER);
+    url.searchParams.set('lang', 'fi');
+    if (TEST) url.searchParams.set('simulate', TEST);
+    for (const [name, value] of Object.entries(params)) {
+        if (value != null && value !== '') {
+            url.searchParams.set(name, value);
+        }
+    }
+    return url;
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function getJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        const error = new Error(body.error ?? 'HTTP ' + res.status);
+        error.status = res.status;
+        error.retryAfter = Number(res.headers.get('Retry-After')) || 3;
+        throw error;
+    }
+    return res.json();
+}
+
+async function getWithRetry(url, onWait, tries = 3) {
+    for (let attempt = 1; ; attempt++) {
+        try {
+            return await getJSON(url);
+        } catch (error) {
+            if (error.status !== 429 || attempt === tries) {
+                throw error;
+            }
+            onWait(error.retryAfter);
+            await wait(error.retryAfter * 1000);
+        }
+    }
+}
+
+function initProducts() {
     const list = document.getElementById('product-list');
     if (!list) return;
 
-    const items = list.querySelectorAll('li');
     const statusLine = document.getElementById('status');
+    const template = document.getElementById('product-template');
+    const moreButton = document.getElementById('more');
     const allButton = document.getElementById('filter-all');
     const seasonButton = document.getElementById('filter-season');
 
-    function showFilter(onlyInSeason) {
+    const euros = new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR' });
+    const UNITS = { 'kg': 'kg', 'l': 'l', 'pcs': 'kpl', '10 pcs': '10 kpl' };
+
+    let next = null;
+    let onlyInSeason = false;
+
+    function showStatus(text, isError = false) {
+        statusLine.textContent = text;
+        statusLine.classList.toggle('is-error', isError);
+    }
+
+    function makeCard(item) {
+        const card = template.content.firstElementChild.cloneNode(true);
+        card.dataset.inSeason = String(item.in_season === true);
+        card.querySelector('.card__name').textContent = item.name;
+
+        const price = card.querySelector('.card__price');
+        if (item.price == null) {
+            price.textContent = 'Kysy hintaa myymälästä';
+        } else {
+            const unit = UNITS[item.unit] ?? item.unit;
+            price.textContent = euros.format(item.price) + (unit ? ' / ' + unit : '');
+        }
+
+        const parts = [];
+        if (item.in_season) parts.push('Sesongissa nyt');
+        if (item.stock_low) parts.push('Vähissä');
+        if (item.from_farm) parts.push('Naapuritilalta: ' + item.from_farm);
+        if ((item.labels ?? []).length > 0) parts.push(item.labels.join(', '));
+        const details = card.querySelector('.card__details');
+        if (parts.length > 0) {
+            details.textContent = parts.join(' · ');
+        } else {
+            details.remove();
+        }
+
+        const img = card.querySelector('.card__image');
+        if (item.image) {
+            img.src = item.image;
+        } else {
+            img.remove();
+        }
+
+        return card;
+    }
+
+    function applyFilter() {
+        const cards = list.querySelectorAll('li');
         let visible = 0;
 
-        items.forEach(function (item) {
-            const hide = onlyInSeason && item.dataset.inSeason === 'false';
-            item.hidden = hide;
+        cards.forEach(function (card) {
+            const hide = onlyInSeason && card.dataset.inSeason === 'false';
+            card.hidden = hide;
             if (!hide) {
                 visible++;
             }
@@ -21,20 +115,110 @@ function initFilter() {
 
         allButton.setAttribute('aria-pressed', String(!onlyInSeason));
         seasonButton.setAttribute('aria-pressed', String(onlyInSeason));
-        statusLine.textContent = 'Näytetään ' + visible + ' / ' + items.length + ' tuotetta';
+
+        if (cards.length === 0) {
+            showStatus('Tuotteita ei ole juuri nyt myynnissä.');
+        } else if (visible === 0) {
+            showStatus('Yksikään ladatuista tuotteista ei ole nyt sesongissa.');
+        } else {
+            let text = 'Näytetään ' + visible + ' / ' + cards.length + ' tuotetta.';
+            if (next != null) {
+                text += ' Lisää tuotteita saat painikkeesta "Näytä lisää".';
+            }
+            showStatus(text);
+        }
+    }
+
+    async function loadProducts(more = false) {
+        showStatus('Ladataan tuotteita…');
+        list.setAttribute('aria-busy', 'true');
+        moreButton.disabled = true;
+
+        try {
+            const url = apiUrl('/items', { limit: PAGE_SIZE, cursor: more ? next : null });
+            const page = await getWithRetry(url, function (seconds) {
+                showStatus('Palvelin on kiireinen. Yritetään uudelleen ' + seconds + ' sekunnin kuluttua…');
+            });
+
+            if (!more) {
+                list.replaceChildren();
+            }
+            for (const item of page.items) {
+                list.append(makeCard(item));
+            }
+
+            next = page.next;
+            moreButton.hidden = next == null;
+            applyFilter();
+        } catch (error) {
+            console.error(error);
+            showStatus('Tuotteita ei voitu ladata. Lataa sivu hetken kuluttua uudelleen.', true);
+        } finally {
+            list.removeAttribute('aria-busy');
+            moreButton.disabled = false;
+        }
     }
 
     allButton.addEventListener('click', function () {
-        showFilter(false);
+        onlyInSeason = false;
+        applyFilter();
     });
     seasonButton.addEventListener('click', function () {
-        showFilter(true);
+        onlyInSeason = true;
+        applyFilter();
+    });
+    moreButton.addEventListener('click', function () {
+        loadProducts(true);
     });
 
-    showFilter(false);
+    loadProducts();
 }
 
-// ---------- Yhteystiedot-sivu: lomake ----------
+function initHours() {
+    const box = document.getElementById('hours-content');
+    if (!box) return;
+
+    function heading(text) {
+        const h3 = document.createElement('h3');
+        h3.textContent = text;
+        return h3;
+    }
+
+    function hoursList(rows) {
+        const ul = document.createElement('ul');
+        for (const row of rows) {
+            const li = document.createElement('li');
+            li.textContent = row.days + ' ' + row.open + '–' + row.close;
+            ul.append(li);
+        }
+        return ul;
+    }
+
+    async function loadHours() {
+        try {
+            const shop = await getWithRetry(apiUrl('/customer'), function () {});
+            box.replaceChildren();
+
+            if ((shop.hours ?? []).length > 0) {
+                box.append(heading('Normaalisti'), hoursList(shop.hours));
+            }
+            if ((shop.summer_hours ?? []).length > 0) {
+                box.append(heading('Kesällä'), hoursList(shop.summer_hours));
+            }
+            if (shop.address) {
+                const p = document.createElement('p');
+                p.textContent = 'Osoite: ' + shop.address;
+                box.append(p);
+            }
+        } catch (error) {
+            console.error(error);
+            box.textContent = 'Aukioloaikoja ei voitu ladata. Yritä hetken kuluttua uudelleen.';
+        }
+    }
+
+    loadHours();
+}
+
 function initForm() {
     const form = document.getElementById('contact-form');
     if (!form) return;
@@ -42,10 +226,8 @@ function initForm() {
     const statusBox = document.getElementById('form-status');
     const fields = form.querySelectorAll('input, textarea');
 
-    // Selain ei näytä omia virheitään, JS hoitaa ne
     form.noValidate = true;
 
-    // Luonnoksen tallennus selaimen muistiin
     const DRAFT_KEY = 'makelan-tilapuoti-contact-draft';
 
     function saveDraft() {
@@ -68,7 +250,6 @@ function initForm() {
         }
     }
 
-    // Virheilmoitukset kentän id:n ja validity-avaimen mukaan
     const messages = {
         name: {
             valueMissing: 'Kirjoita nimesi.'
@@ -86,7 +267,6 @@ function initForm() {
     function messageFor(field) {
         const rules = messages[field.id];
 
-        // Palautettu luonnos ei laukaise selaimen tooShort-tarkistusta, joten tarkistetaan itse
         if (field.minLength > 0 && field.value !== '' && field.value.length < field.minLength) {
             return rules.tooShort;
         }
@@ -99,7 +279,6 @@ function initForm() {
         return '';
     }
 
-    // Näyttää tai piilottaa kentän virheen. Palauttaa true, jos kenttä on kunnossa.
     function showError(field) {
         const message = messageFor(field);
         const errorBox = document.getElementById(field.id + '-error');
@@ -136,7 +315,6 @@ function initForm() {
         form.reset();
     });
 
-    // Kun käyttäjä kirjoittaa, luonnos tallentuu ja avoin virhe päivittyy
     form.addEventListener('input', function (event) {
         saveDraft();
 
@@ -149,5 +327,6 @@ function initForm() {
     loadDraft();
 }
 
-initFilter();
+initProducts();
+initHours();
 initForm();

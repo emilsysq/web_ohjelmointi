@@ -29,16 +29,15 @@
 
     <main>
         <h1>Ota meihin yhteyttä</h1>
-        <p>Voit kysyä esim. Tuotteiden toimituksesta tai saatavuudesta!.</p>
+        <p>Voit kysyä meiltä esimerkiksi tuotteiden saatavuudesta tai isomman tilauksen noudosta.</p>
 
         <button type="button" popovertarget="hours">Katso aukioloajat</button>
 
         <div id="hours" popover>
             <h2>Aukioloajat</h2>
-            <h3>Syyskuusta huhtikuuhun</h3>
-            <p>Maanantaista perjantaihin 10–17, lauantaisin 9–14. Sunnuntaisin suljettu.</p>
-            <h3>Toukokuusta elokuuhun</h3>
-            <p>Maanantaista lauantaihin 9–19, sunnuntaisin 10–16.</p>
+            <div id="hours-content">
+                <p>Ladataan aukioloaikoja…</p>
+            </div>
             <button type="button" popovertarget="hours" popovertargetaction="hide">Sulje</button>
         </div>
 
@@ -64,7 +63,7 @@
                 <p id="question-error" class="error" hidden></p>
             </div>
 
-            <button type="submit">Valmis</button>
+            <button type="submit">Tee viesti valmiiksi</button>
         </form>
 
         <p id="form-status" role="status"></p>
