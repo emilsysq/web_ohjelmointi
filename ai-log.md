@@ -47,4 +47,15 @@
     - A: AI antoi popover-koodin (popovertarget, popover ja ::backdrop). Aukioloajat on keksitty, koska oikeita aikoja ei ole, mutta kesä ja talvi ovat eri kuten Aili toivoi.
     - Muutin: Lisäsin popoverin contact.html:ään ja testasin avaamisen, Esc-näppäimen ja kohdistuksen palautumisen.
 
+# E4
+- Q: Tiivistä E4 tehtävän vaatimukset luennoista 7 ja 8.
+    - A: Listaus rajapinnasta omalla asiakasnumerolla, aukioloajat /customer-osoitteesta, lataus-, tyhjä- ja virhetila, 429-vastauksen uudelleenyritys, "Näytä lisää" (next) ja E3:n suodatin ladatulle datalle. Koodissa ei saa olla mode- tai simulate-parametreja, ja tagi on e4.
+    - Muutin: Käytin tätä omana tarkistuslistanani.
+
+- Q: Miten testaan neljä tilaa ja mitä Networkissa pitäisi näkyä?
+    - A: Tekoäly neuvoi vaihtamaan TEST-muuttujan arvoksi slow, empty, 429 ja 500, ja tarkistamaan Network-välilehdeltä pyynnöt (status, cursor-parametri).
+    - Muutin: Testasin kaikki tilat sekä listing.html:ssä että contact.html:ssä ja Näytä lisää -painikkeen. Sen jälkeen poistin TEST-muuttujan ja simulate-rivin ja varmistin haulla, ettei niitä jäänyt.
+
+- Q: E3-palaute: lomakkeen kentät olivat 12 px liian leveitä 320 px:llä.
+    - A: Syynä oli, että width: 100% ei sisällä paddingia ja reunusta, joten kentät leviävät. Korjaus on box-sizing: border-box.
 
