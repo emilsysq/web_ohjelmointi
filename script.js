@@ -2,13 +2,11 @@ const API = 'https://vectorsigma.org/briefer/api/v1';
 const CUSTOMER = 1;
 const PAGE_SIZE = 8;
 
-const TEST = '';
 
 function apiUrl(path, params = {}) {
     const url = new URL(API + path);
     url.searchParams.set('customer', CUSTOMER);
     url.searchParams.set('lang', 'fi');
-    if (TEST) url.searchParams.set('simulate', TEST);
     for (const [name, value] of Object.entries(params)) {
         if (value != null && value !== '') {
             url.searchParams.set(name, value);
