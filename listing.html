@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" class="no-js">
 
 <head>
     <meta charset="UTF-8">
-    <title>Tuotteet - Mäkelän Tilapuoti</title>
+    <title>Tuotteet ja sesonki · Mäkelän Tilapuoti</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Katso, mitä Mäkelän Tilapuodissa Ilmajoella on juuri nyt: perunat, vihannekset, kananmunat ja marjat. Suodata sesongissa olevat tuotteet.">
+    <meta property="og:title" content="Tuotteet ja sesonki · Mäkelän Tilapuoti">
+    <meta property="og:description" content="Katso, mitä Mäkelän Tilapuodissa Ilmajoella on juuri nyt: perunat, vihannekset, kananmunat ja marjat.">
+    <meta property="og:image" content="https://emilsysq.github.io/web_ohjelmointi/images/share.jpg">
+    <meta property="og:url" content="https://emilsysq.github.io/web_ohjelmointi/listing.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -34,19 +44,19 @@
 
         <h2>Sesongissa olevat tuotteet</h2>
 
-        <div>
+        <div class="filters">
             <button type="button" id="filter-all" aria-pressed="true">Kaikki tuotteet</button>
             <button type="button" id="filter-season" aria-pressed="false">Sesongissa nyt</button>
         </div>
-        <p id="status" role="status">Ladataan tuotteita…</p>
+        <p id="status" role="status">Tuotteet näkyvät tässä, kun sivu on latautunut. Jos lista ei ilmesty, tule käymään myymälässä: Kurikantie 412, 60800 Ilmajoki. Aukioloajat löydät yhteystiedot-sivulta.</p>
 
-        <ul id="product-list" aria-busy="true"></ul>
+        <ul id="product-list"></ul>
 
         <button type="button" id="more" hidden>Näytä lisää</button>
 
         <template id="product-template">
             <li class="card">
-                <img class="card__image" alt="" width="96" height="96">
+                <img class="card__image" alt="" width="96" height="96" loading="lazy">
                 <div class="card__body">
                     <h3 class="card__name"></h3>
                     <p class="card__price"></p>
