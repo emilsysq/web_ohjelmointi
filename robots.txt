@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emilsysq.github.io/web_ohjelmointi/sitemap.xml
