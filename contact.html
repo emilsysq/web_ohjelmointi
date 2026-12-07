@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" class="no-js">
 
 
 <head>
     <meta charset="UTF-8">
-    <title>Ota yhteyttä - Mäkelän Tilapuoti</title>
+    <title>Aukioloajat ja yhteystiedot · Mäkelän Tilapuoti</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mäkelän Tilapuoti, Kurikantie 412, Ilmajoki. Katso aukioloajat ja kysy tuotteiden saatavuudesta tai isomman tilauksen noudosta.">
+    <meta property="og:title" content="Aukioloajat ja yhteystiedot · Mäkelän Tilapuoti">
+    <meta property="og:description" content="Mäkelän Tilapuoti, Kurikantie 412, Ilmajoki. Katso aukioloajat ja kysy tuotteista.">
+    <meta property="og:image" content="https://emilsysq.github.io/web_ohjelmointi/images/share.jpg">
+    <meta property="og:url" content="https://emilsysq.github.io/web_ohjelmointi/contact.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -30,16 +40,21 @@
     <main>
         <h1>Ota meihin yhteyttä</h1>
         <p>Voit kysyä meiltä esimerkiksi tuotteiden saatavuudesta tai isomman tilauksen noudosta.</p>
+        <p>Löydät meidät osoitteesta Kurikantie 412, 60800 Ilmajoki.</p>
 
         <button type="button" popovertarget="hours">Katso aukioloajat</button>
 
         <div id="hours" popover>
             <h2>Aukioloajat</h2>
             <div id="hours-content">
-                <p>Ladataan aukioloaikoja…</p>
+                <p>Normaalisti ma–pe 10:00–17:00 ja la 10:00–14:00. Kesällä ma–la 09:00–19:00. Osoite: Kurikantie 412, 60800 Ilmajoki.</p>
             </div>
             <button type="button" popovertarget="hours" popovertargetaction="hide">Sulje</button>
         </div>
+
+        <noscript>
+            <p>Lomake tarvitsee JavaScriptin. Voit myös käydä myymälässä osoitteessa Kurikantie 412, 60800 Ilmajoki.</p>
+        </noscript>
 
         <form id="contact-form">
             <div>
