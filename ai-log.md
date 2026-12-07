@@ -59,3 +59,19 @@
 - Q: E3-palaute: lomakkeen kentät olivat 12 px liian leveitä 320 px:llä.
     - A: Syynä oli, että width: 100% ei sisällä paddingia ja reunusta, joten kentät leviävät. Korjaus on box-sizing: border-box.
 
+# E5
+- Q: Tiivistä E5:n vaatimukset luennoista 9 ja 10.
+    - A: Sisältö ja navigaatio toimivat ilman JS:ää, API-listauksella on varasisältö, kuvissa width, height ja lazy, etusivu alle 1 Mt, prefers-reduced-motion ja performance.md (ennen ja jälkeen). Lisäksi oma title ja description jokaisella sivulla, Open Graph, favicon, robots.txt, sitemap.xml ja 404.html.
+    - Muutin: Käytin tätä omana tarkistuslistanani.
+
+- Q: Tee listing.html ja contact.html niin, että ne toimivat ilman JS:ää, ja anna head-tagit ja uudet tiedostot.
+    - A: Kun aika oli lopussa, tekoäly antoi valmiit tiedostot: head-tagit (title, description, Open Graph, favicon), no-js-luokan ja inline-skriptin, varasisällöt, loading="lazy", prefers-reduced-motion, robots.txt, sitemap.xml ja 404.html (tyylit sivun sisällä ja täydet linkit). Tekoäly teki myös jakokuvan ja favicon-tiedostot. Ohitin study moden tässä kohdassa.
+    - Muutin: Korvasin tiedostot ja testasin, että sivut toimivat ilman JS:ää ja JS:n kanssa.
+
+- Q: Mitä tekoäly ei huomannut?
+    - A: Tekoäly ei huomannut, että alatunnisteen Yhteystiedot-otsikon alla ei ollut mitään, eikä että etusivulla ja Meistä-sivulla oli yhä lorem ipsum. Huomasin molemmat itse.
+    - Muutin: Lisäsin alatunnisteeseen osoitteen ja linkin yhteystietosivulle jokaiselle sivulle ja korvasin lorem ipsumin oikealla tekstillä.
+
+- Q: Mittaus ennen ja jälkeen.
+    - A: Tekoäly neuvoi mittaamaan Network-välilehdellä ja Lighthousella ennen muutoksia ja niiden jälkeen, ja kirjoitti performance.md:n pohjan.
+    - Muutin: Mittasin itse ja täytin luvut. Sivu oli jo kevyt, joten luvut eivät juuri muuttuneet. Kirjoitin sen rehellisesti performance.md:hen.
