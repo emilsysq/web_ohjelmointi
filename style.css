@@ -223,6 +223,12 @@ textarea:focus-visible {
     display: none;
 }
 
+
+footer {
+    border-top: 4px solid var(--accent);
+    margin-top: var(--space);
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
