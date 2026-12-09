@@ -75,3 +75,20 @@
 - Q: Mittaus ennen ja jälkeen.
     - A: Tekoäly neuvoi mittaamaan Network-välilehdellä ja Lighthousella ennen muutoksia ja niiden jälkeen, ja kirjoitti performance.md:n pohjan.
     - Muutin: Mittasin itse ja täytin luvut. Sivu oli jo kevyt, joten luvut eivät juuri muuttuneet. Kirjoitin sen rehellisesti performance.md:hen.
+
+# live - uutiset etusivulle
+- Q: Apua live tehtävään.
+    - A: katso ensin data, aloita indexin tekeminen, sen jälkeen script.js.
+    - Muutin: Sain tehtyä indexin main osaan section news ja linkattua scriptin headiin. Tekoäly auttoi suurimmassa osassa script.js initNews() funktiota. Tarkistin itse toimivuuden ja testaukset
+
+- Q: Miten saan style.css uutiset himmeämmiksi ja niiden ympärille kunnon reunukset
+    - A: Tekoäly antoi puolivalmiin pohjan.
+    - Muutin: Täytin sopivan näköiset reunat ja himmeyden painikkeen ja testasin toimivuuden
+
+- Q: Mistä löydän &simulate=new ja &simulate=500.
+    - A: Muuta script.js:ssä apiUrl('/news') → apiUrl('/news', { simulate: 'new' }).
+    - Muutin: Ajoin testit ja molemmat toimi odotetusti
+
+- Q: Lopputestit ja toimivuus
+    - A: Console jokaiselta neljältä sivulta ilman virheitä, 320px testi, w3c validator ja voiko uutiset merkitä näppäimistöllä luetuksi.
+    - Muutin: Ajoin kaikki testit ja tarkastin sivun toimivuuden muutosten jälkeen. Kaikki toimii odotetusti ja asiakkaan pyynnön mukaisesti.
