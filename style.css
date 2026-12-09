@@ -264,3 +264,19 @@ footer {
 
     nav ul { flex-direction: column; }
 }
+
+#news article {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid var(--text);
+    border-radius: 0.75rem;
+}
+
+#news article[data-read="true"] {
+    opacity: 0.7;
+}
+
+#news h3,
+#news p {
+    margin: 0 0 0.5rem;
+}
