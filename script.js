@@ -325,6 +325,109 @@ function initForm() {
     loadDraft();
 }
 
+
+function initNews() {
+    const box = document.getElementById('news-list');
+    if (!box) return;
+
+    const statusLine = document.getElementById('news-status');
+    const READ_KEY = 'makelan-tilapuoti-read-news';
+
+    function getRead() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(READ_KEY));
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveRead(ids) {
+        try {
+            localStorage.setItem(READ_KEY, JSON.stringify(ids));
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function formatDate(day) {
+        const parts = String(day ?? '').split('-');
+        if (parts.length !== 3) return '';
+        return Number(parts[2]) + '.' + Number(parts[1]) + '.' + parts[0];
+    }
+
+    function showAsRead(article) {
+        article.dataset.read = 'true';
+        const button = article.querySelector('button');
+        button.disabled = true;
+        button.textContent = 'Luettu';
+    }
+
+    function makeNews(item, readIds) {
+        const article = document.createElement('article');
+        article.dataset.id = item.id;
+        article.dataset.read = 'false';
+
+        const title = document.createElement('h3');
+        title.textContent = item.title ?? '';
+
+        const date = document.createElement('p');
+        date.textContent = formatDate(item.date);
+
+        const text = document.createElement('p');
+        text.textContent = item.text ?? '';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Merkitse luetuksi';
+        button.setAttribute('aria-label', 'Merkitse luetuksi: ' + (item.title ?? ''));
+
+        article.append(title, date, text, button);
+
+        if (readIds.includes(item.id)) {
+            showAsRead(article);
+        }
+        return article;
+    }
+
+    box.addEventListener('click', function (event) {
+        const button = event.target.closest('button');
+        if (!button) return;
+
+        const article = button.closest('article');
+        const ids = getRead();
+        if (!ids.includes(article.dataset.id)) {
+            ids.push(article.dataset.id);
+            saveRead(ids);
+        }
+        showAsRead(article);
+    });
+
+    async function loadNews() {
+        statusLine.textContent = 'Ladataan uutisia…';
+        try {
+            const data = await getWithRetry(apiUrl('/news'), function (seconds) {
+                statusLine.textContent = 'Palvelin on kiireinen. Yritetään uudelleen ' + seconds + ' sekunnin kuluttua…';
+            });
+
+            const readIds = getRead();
+            const items = (data.items ?? []).filter((item) => item.id).slice(0, 3);
+
+            box.replaceChildren();
+            for (const item of items) {
+                box.append(makeNews(item, readIds));
+            }
+            statusLine.textContent = items.length === 0 ? 'Ei uutisia juuri nyt.' : '';
+        } catch (error) {
+            console.error(error);
+            statusLine.textContent = 'Uutisia ei voitu ladata juuri nyt.';
+        }
+    }
+
+    loadNews();
+}
+
+initNews();
 initProducts();
 initHours();
 initForm();
