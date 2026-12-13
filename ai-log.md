@@ -92,3 +92,24 @@
 - Q: Lopputestit ja toimivuus
     - A: Console jokaiselta neljältä sivulta ilman virheitä, 320px testi, w3c validator ja voiko uutiset merkitä näppäimistöllä luetuksi.
     - Muutin: Ajoin kaikki testit ja tarkastin sivun toimivuuden muutosten jälkeen. Kaikki toimii odotetusti ja asiakkaan pyynnön mukaisesti.
+
+# E6 - saavutettavuus ja vertaistestit
+- Q: Mitä E6 vaatii ja missä järjestyksessä se kannattaa tehdä.
+    - A: Tekoäly kävi läpi luennot 11 ja 12 ja a11y-base-1:n ohjeet ja ehdotti järjestyksen: ensin vertaistestit, sitten a11y.md ja lopuksi tagi.
+    - Muutin: Noudatin järjestystä. Tein kolme vertaistestiä itse ja kirjoitin muistiinpanot omin sanoin.
+
+- Q: Mitä tehtävät 1-5, vakavuus ja Nielsenin heuristiikat tarkoittavat.
+    - A: Tekoäly selitti tehtävät ja asteikon 1-4 sekä heuristiikkataulukon arkikielellä.
+    - Muutin: Valitsin vakavuudet ja heuristiikat.
+
+- Q: Tarkista peer-raporttini (gglmxrt8uy, gsf8bp0dcb, xey5mwosow).
+    - A: Tekoäly huomautti virheistä: sama löydös kahteen kertaan, väärät heuristiikat (esim. 3, 6 ja 2), puuttuvat ajat ja tulokset, "Korjaus" "Ehdotus":n sijaan ja toisen raportin otsikossa oli väärä koodi.
+    - Muutin: Korjasin heuristiikat (10, 1, 9, 8), poistin tuplalöydöksen ja lisäsin ajat, tulokset, ehdotukset ja omat havaintoni. Korjasin tiedoston nimen ja otsikon. Tekoäly ei kirjoittanut raportteja puolestani.
+
+- Q: Miten asennan & käytän axea.
+    - A: Tekoäly kertoi asennuksen ja skannauksen vaiheet sekä sen, että tilat pitää skannata erikseen.
+    - Muutin: Skannasin kaikki neljä sivua. Axe ei löytänyt WCAG A- tai AA-virheitä.
+
+- Q: Listing-sivun Consolessa 429-virhe ja Permissions-Policy-varoitukset.
+    - A: Tekoäly selitti, että varoitukset tulevat GitHub Pagesin otsakkeista ja 429 johtuu liian tiheistä pyynnöistä (axe-skannaukset ja uudelleenlataukset). getWithRetry yrittää uudelleen.
+    - Muutin: En muuttanut koodia. Tarkistin, että tuotteet latautuvat.
