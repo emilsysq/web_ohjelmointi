@@ -229,6 +229,7 @@ footer {
     margin-top: var(--space);
 }
 
+
 .card__stock {
     display: inline-block;
     margin: 0.25rem 0;
@@ -236,6 +237,11 @@ footer {
     border: 2px solid var(--accent);
     border-radius: 0.5rem;
     font-weight: 700;
+}
+
+
+.hint {
+    margin: 0.25rem 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

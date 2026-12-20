@@ -73,8 +73,9 @@
 
             <div>
                 <label for="question">Yhteydenoton syy</label>
+                <p id="question-hint" class="hint">Vähintään 10 merkkiä.</p>
                 <textarea id="question" name="question" rows="5" required
-                        minlength="10" aria-describedby="question-error"></textarea>
+                        minlength="10" aria-describedby="question-hint question-error"></textarea>
                 <p id="question-error" class="error" hidden></p>
             </div>
 
