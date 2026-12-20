@@ -402,6 +402,7 @@ function initNews() {
     box.addEventListener('click', function (event) {
         const button = event.target.closest('button');
         if (!button) return;
+        if (button.getAttribute('aria-disabled') === 'true') return;
 
         const article = button.closest('article');
         const ids = getRead();
