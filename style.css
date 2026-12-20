@@ -244,6 +244,26 @@ footer {
     margin: 0.25rem 0;
 }
 
+.skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--text);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 0.5rem;
+}
+
+main:focus {
+    outline: none;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
