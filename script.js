@@ -367,8 +367,9 @@ function initNews() {
     function showAsRead(article) {
         article.dataset.read = 'true';
         const button = article.querySelector('button');
-        button.disabled = true;
+        button.setAttribute('aria-disabled', 'true');
         button.textContent = 'Luettu';
+        button.setAttribute('aria-label', 'Luettu: ' + article.querySelector('h3').textContent);
     }
 
     function makeNews(item, readIds) {
