@@ -24,7 +24,7 @@ Kurssikaveri testasi sivuston ja löysi kuusi asiaa:
 5. **Viestin vähimmäispituus selvisi vasta virheviestistä** (2). Korjattu: kentän yläpuolella lukee "Vähintään 10 merkkiä." (`8536271`).
 6. **Aukioloajat ovat painikkeen takana** (1). En muuttanut tätä. Ajat ovat pitkät ja eri kesällä ja talvella, joten ne mahtuvat siististi napin taakse. Osoite näkyy sivulla suoraan.
 
-Toinen saamani raportti koski toista sivustoa, joten sitä en käyttänyt.
+Käytin korjauksissa yhtä käyttäjätestiraporttia. Toinen testaaja oli sotkenut raporttien koodit, joten toinen raportti koski toista sivustoa. Opettaja lähetti oikean toisen raportin vasta 20.12., kun korjaukset oli jo tehty, enkä ehtinyt käsitellä sitä erikseen. Katsoin sen läpi: sen kolme löydöstä (lorem ipsum, saatavuus, aukioloajat ja osoite linkkien takana) ovat samoja kuin yllä, eikä siinä ollut uusia.
 
 Tein myös oman saavutettavuuskatselmuksen (`a11y.md`). Siinä löytyi ja korjattiin ohituslinkin puuttuminen (`545cb59`) ja "Luettu"-painikkeen fokuksen katoaminen (`52030f9`, `ea2169f`).
 

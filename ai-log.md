@@ -112,4 +112,37 @@
 
 - Q: Listing-sivun Consolessa 429-virhe ja Permissions-Policy-varoitukset.
     - A: Tekoäly selitti, että varoitukset tulevat GitHub Pagesin otsakkeista ja 429 johtuu liian tiheistä pyynnöistä (axe-skannaukset ja uudelleenlataukset). getWithRetry yrittää uudelleen.
-    - Muutin: En muuttanut koodia. Tarkistin, että tuotteet latautuvat.
+    - Muutin: En muuttanut koodia. Tarkistin, että tuotteet latautuvat.¨
+
+# E8 - loppupalautus
+- Q: Mitä pitää tehdä ennen final-tagia.
+    - A: Tekoäly kävi läpi viikon 7 luennon vaatimukset: E1–E6 ja live läpi, asiakkaan viikon 5 muutospyyntö tehty ja README:ssä, ei lorem ipsumia, ei innerHTML:ää API-datalle, handover.md, ajantasainen ai-log.md ja tagi final.
+    - Muutin: Käytin tätä omana tarkistuslistanani. Tein README.md:n ja tarkistin git grepillä lorem ipsumin, innerHTML:n ja simulate-parametrin. Sivuston tiedostoissa ei ollut yhtäkään.
+
+- Q: Asiakkaan muutospyyntö: loppumassa olevat tuotteet (stock_low). Auta koodissa.
+    - A: Tekoäly auttoi makeCard-funktion muutoksessa ja tyylisäännössä.
+    - Muutin: Ensimmäinen versio lisäsi "Vähissä"-sanan tietoriville (049aa4f), ja se hukkui muun tekstin joukkoon. Tein siitä oman näkyvän merkin (.card__stock, 36af585). Liittäessä koodista puuttui sulkeva }, jonka lisäsin. Testasin Consolen, axen (vaalea ja tumma) ja ulkoasun.
+
+- Q: Käyttäjätestin löydös: tilarivi näytti "8 / 8" eikä kokonaismäärää.
+    - A: Tekoäly ehdotti, että API-vastauksen total otetaan talteen ja tilarivi näyttää "8 / 12".
+    - Muutin: Lisäsin muutoksen loadProducts- ja applyFilter-funktioihin (b73abd3) ja testasin Näytä lisää -painikkeella.
+
+- Q: Käyttäjätestin löydös: viestin vähimmäispituus selvisi vasta virheviestistä.
+    - A: Tekoäly ehdotti ohjetekstiä kentän yläpuolelle ja aria-describedby-attribuuttiin kahta id:tä (ohje ja virhe).
+    - Muutin: Lisäsin ohjetekstin contact.html:ään (8536271) ja tarkistin, ettei script.js ylikirjoita aria-describedbyä.
+
+- Q: Kun painan tabilla "Merkitse luetuksi", fokus katoaa. Mihin lisään korjauksen.
+    - A: Tekoäly selitti, että disabled-painike ei ota fokusta. Korjaus: aria-disabled ja päivitetty aria-label (52030f9).
+    - Muutin: Löysin ongelman itse näppäimistötestillä. Unohdin ensin lisätä klikkauskuuntelijaan vartijan, jonka lisäsin myöhemmin (ea2169f). Testasin, että fokus pysyy ja painike toimii.
+
+- Q: Ensimmäinen Tab-painallus menee valikkoon, ei ohituslinkkiä.
+    - A: Tekoäly antoi ohituslinkin, main-kohteen (id ja tabindex) ja tyylit kaikille neljälle sivulle. Tekoäly oli aiemmin tulkinnut väärin hakutulokseni ja luullut, että linkki oli jo olemassa.
+    - Muutin: Lisäsin ne kaikille sivuille (545cb59). Linkin ja main-tagin perään oli lipsahtanut ylimääräinen piste, jonka poistin. Testasin, että linkki ilmestyy Tabilla ja axe ei anna virheitä.
+
+- Q: Miten mittaan kontrastit ja klikkauskohteiden koot.
+    - A: Tekoäly neuvoi DevToolsin värivalitsimen ja kohteiden koon mittauksen. DevTools ei antanut "Vähissä"-reunukselle arvoa, joten tekoäly laski sen hex-arvoista (noin 4,65:1 tumma, noin 3,45:1 vaalea).
+    - Muutin: Mittasin napit ja linkit itse (pienin 43 px korkea, yli 24 × 24 px) ja kirjasin tulokset a11y.md:hen.
+
+- Q: Auta a11y.md ja handover.md rakenteessa
+    - A: tekoäly ehdotti muutamaa eli rakennetta
+    - Muutin: Täytin ja kirjoitin itse tekoälyn rakenteiden pohjalta
