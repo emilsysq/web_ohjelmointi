@@ -229,6 +229,15 @@ footer {
     margin-top: var(--space);
 }
 
+.card__stock {
+    display: inline-block;
+    margin: 0.25rem 0;
+    padding: 0.15rem 0.6rem;
+    border: 2px solid var(--accent);
+    border-radius: 0.5rem;
+    font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

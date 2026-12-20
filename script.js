@@ -77,9 +77,13 @@ function initProducts() {
             price.textContent = euros.format(item.price) + (unit ? ' / ' + unit : '');
         }
 
+        const stock = card.querySelector('.card__stock');
+        if (item.stock_low !== true) {
+            stock.remove();
+        }
+        
         const parts = [];
         if (item.in_season) parts.push('Sesongissa nyt');
-        if (item.stock_low) parts.push('Vähissä');
         if (item.from_farm) parts.push('Naapuritilalta: ' + item.from_farm);
         if ((item.labels ?? []).length > 0) parts.push(item.labels.join(', '));
         const details = card.querySelector('.card__details');
