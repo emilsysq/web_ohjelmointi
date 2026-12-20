@@ -81,7 +81,7 @@ function initProducts() {
         if (item.stock_low !== true) {
             stock.remove();
         }
-        
+
         const parts = [];
         if (item.in_season) parts.push('Sesongissa nyt');
         if (item.from_farm) parts.push('Naapuritilalta: ' + item.from_farm);
@@ -123,13 +123,16 @@ function initProducts() {
         } else if (visible === 0) {
             showStatus('Yksikään ladatuista tuotteista ei ole nyt sesongissa.');
         } else {
-            let text = 'Näytetään ' + visible + ' / ' + cards.length + ' tuotetta.';
+            const all = total ?? cards.length;
+            let text = 'Näytetään ' + visible + ' / ' + all + ' tuotetta.';
             if (next != null) {
                 text += ' Lisää tuotteita saat painikkeesta "Näytä lisää".';
             }
             showStatus(text);
         }
     }
+
+    let total = null;
 
     async function loadProducts(more = false) {
         showStatus('Ladataan tuotteita…');
@@ -150,6 +153,7 @@ function initProducts() {
             }
 
             next = page.next;
+            total = page.total ?? null;
             moreButton.hidden = next == null;
             applyFilter();
         } catch (error) {
