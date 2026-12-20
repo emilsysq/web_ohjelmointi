@@ -146,3 +146,7 @@
 - Q: Auta a11y.md ja handover.md rakenteessa
     - A: tekoäly ehdotti muutamaa eli rakennetta
     - Muutin: Täytin ja kirjoitin itse tekoälyn rakenteiden pohjalta
+
+- Q: W3C-validaattori ei toimi (503 Service Unavailable) 20.12.
+    - A: Tekoäly ehdotti kokeilemaan validator.nu-osoitetta ja tarkistamaan muuttuneet kohdat käsin.
+    - Muutin: Validaattori ei toiminut millään osoitteella. Edellinen validointi oli live-tehtävässä (0 virhettä). Tarkistin uudet kohdat (ohituslinkki, main-kohde, lomakkeen ohjeteksti, template) käsin ja ajoin axen kaikille sivuille (0 virhettä).
